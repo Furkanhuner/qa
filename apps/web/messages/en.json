@@ -1,0 +1,169 @@
+{
+  "common": {
+    "appName": "QratixTest",
+    "nav": {
+      "dashboard": "Dashboard",
+      "projects": "Projects"
+    },
+    "locale": {
+      "label": "Language",
+      "en": "EN",
+      "tr": "TR"
+    },
+    "actions": {
+      "save": "Save",
+      "cancel": "Cancel",
+      "create": "Create",
+      "edit": "Edit",
+      "delete": "Delete",
+      "retry": "Retry",
+      "back": "Back",
+      "confirm": "Confirm"
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "An overview of your test projects.",
+    "welcomeTitle": "Welcome to QratixTest",
+    "welcomeBody": "Create a project, connect an environment, and start turning plain-language instructions into automated tests.",
+    "stats": {
+      "projects": "Projects",
+      "environments": "Environments",
+      "testRuns": "Test runs",
+      "comingSoon": "Coming soon"
+    },
+    "cta": {
+      "viewProjects": "View projects"
+    }
+  },
+  "projects": {
+    "pageTitle": "Projects",
+    "newProject": "New project",
+    "table": {
+      "name": "Name",
+      "baseUrl": "Base URL",
+      "createdAt": "Created"
+    },
+    "empty": {
+      "title": "No projects yet",
+      "description": "Create your first project to start generating and running tests.",
+      "cta": "New project"
+    },
+    "loading": "Loading projects…",
+    "error": {
+      "title": "Couldn't load projects",
+      "retry": "Retry"
+    }
+  },
+  "projectForm": {
+    "title": "New project",
+    "name": {
+      "label": "Name",
+      "placeholder": "e.g. Marketing site"
+    },
+    "baseUrl": {
+      "label": "Base URL",
+      "placeholder": "https://example.com"
+    },
+    "openapiSource": {
+      "label": "OpenAPI source (optional)",
+      "placeholder": "https://example.com/openapi.json or paste raw JSON/YAML",
+      "hint": "A URL or pasted OpenAPI document, used later for API test generation."
+    },
+    "submit": "Create project",
+    "submitting": "Creating…",
+    "cancel": "Cancel",
+    "errors": {
+      "name": "Project name is required.",
+      "baseUrl": "Enter a valid URL, e.g. https://example.com.",
+      "openapiSource": "This doesn't look like a valid OpenAPI source.",
+      "submitFailed": "Couldn't create the project. Please try again."
+    }
+  },
+  "projectDetail": {
+    "back": "Back to projects",
+    "baseUrlLabel": "Base URL",
+    "openapiSourceLabel": "OpenAPI source",
+    "noneValue": "None",
+    "loading": "Loading project…",
+    "error": {
+      "title": "Couldn't load this project",
+      "retry": "Retry"
+    },
+    "notFound": "This project could not be found.",
+    "sections": {
+      "environments": "Environments",
+      "tests": "Tests",
+      "suggestions": "Suggestions"
+    },
+    "comingSoon": "Coming in a later update."
+  },
+  "environments": {
+    "title": "Environments",
+    "newEnvironment": "New environment",
+    "loading": "Loading environments…",
+    "error": {
+      "title": "Couldn't load environments",
+      "retry": "Retry"
+    },
+    "empty": {
+      "title": "No environments yet",
+      "description": "Every project needs at least one environment to run tests against."
+    },
+    "table": {
+      "name": "Name",
+      "baseUrl": "Base URL override",
+      "variables": "Variables",
+      "createdAt": "Created",
+      "actions": "Actions"
+    },
+    "variablesCount": "{count, plural, =0 {No variables} one {# variable} other {# variables}}",
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "deleteConfirm": {
+      "title": "Delete this environment?",
+      "message": "This can't be undone.",
+      "confirm": "Delete",
+      "cancel": "Cancel"
+    },
+    "errors": {
+      "lastEnvironment": "A project must always keep at least one environment. Create another environment before deleting this one.",
+      "generic": "Something went wrong. Please try again.",
+      "submitFailed": "Couldn't save the environment. Please try again."
+    },
+    "form": {
+      "createTitle": "New environment",
+      "editTitle": "Edit environment",
+      "name": {
+        "label": "Name",
+        "placeholder": "e.g. staging"
+      },
+      "baseUrlOverride": {
+        "label": "Base URL override (optional)",
+        "hint": "Leave empty to use the project's base URL.",
+        "placeholder": "https://staging.example.com"
+      },
+      "variablesLabel": "Variables",
+      "save": "Save",
+      "saving": "Saving…",
+      "cancel": "Cancel",
+      "errors": {
+        "name": "Environment name is required.",
+        "baseUrlOverride": "Enter a valid URL, e.g. https://example.com."
+      }
+    },
+    "variablesEditor": {
+      "key": "Key",
+      "value": "Value",
+      "secret": "Secret",
+      "add": "Add variable",
+      "remove": "Remove",
+      "none": "No variables defined.",
+      "keyPlaceholder": "VARIABLE_NAME",
+      "valuePlaceholder": "value",
+      "maskedHint": "Stored securely — leave as-is to keep the current value, or type a new value to replace it."
+    }
+  }
+}

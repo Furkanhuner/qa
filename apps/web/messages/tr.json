@@ -1,0 +1,169 @@
+{
+  "common": {
+    "appName": "QratixTest",
+    "nav": {
+      "dashboard": "Panel",
+      "projects": "Projeler"
+    },
+    "locale": {
+      "label": "Dil",
+      "en": "EN",
+      "tr": "TR"
+    },
+    "actions": {
+      "save": "Kaydet",
+      "cancel": "Vazgeç",
+      "create": "Oluştur",
+      "edit": "Düzenle",
+      "delete": "Sil",
+      "retry": "Tekrar dene",
+      "back": "Geri",
+      "confirm": "Onayla"
+    }
+  },
+  "dashboard": {
+    "title": "Panel",
+    "subtitle": "Test projelerinize genel bakış.",
+    "welcomeTitle": "QratixTest'e hoş geldiniz",
+    "welcomeBody": "Bir proje oluşturun, bir ortam bağlayın ve düz metin talimatları otomatik testlere dönüştürmeye başlayın.",
+    "stats": {
+      "projects": "Proje sayısı",
+      "environments": "Ortam sayısı",
+      "testRuns": "Test koşumu",
+      "comingSoon": "Yakında"
+    },
+    "cta": {
+      "viewProjects": "Projeleri görüntüle"
+    }
+  },
+  "projects": {
+    "pageTitle": "Projeler",
+    "newProject": "Yeni proje",
+    "table": {
+      "name": "Ad",
+      "baseUrl": "Temel URL",
+      "createdAt": "Oluşturulma"
+    },
+    "empty": {
+      "title": "Henüz proje yok",
+      "description": "Test üretmeye ve çalıştırmaya başlamak için ilk projenizi oluşturun.",
+      "cta": "Yeni proje"
+    },
+    "loading": "Projeler yükleniyor…",
+    "error": {
+      "title": "Projeler yüklenemedi",
+      "retry": "Tekrar dene"
+    }
+  },
+  "projectForm": {
+    "title": "Yeni proje",
+    "name": {
+      "label": "Ad",
+      "placeholder": "örn. Pazarlama sitesi"
+    },
+    "baseUrl": {
+      "label": "Temel URL",
+      "placeholder": "https://ornek.com"
+    },
+    "openapiSource": {
+      "label": "OpenAPI kaynağı (opsiyonel)",
+      "placeholder": "https://ornek.com/openapi.json ya da ham JSON/YAML yapıştırın",
+      "hint": "Daha sonra API testi üretmek için kullanılacak bir URL veya yapıştırılmış OpenAPI belgesi."
+    },
+    "submit": "Projeyi oluştur",
+    "submitting": "Oluşturuluyor…",
+    "cancel": "Vazgeç",
+    "errors": {
+      "name": "Proje adı zorunludur.",
+      "baseUrl": "Geçerli bir URL girin, örn. https://ornek.com.",
+      "openapiSource": "Bu geçerli bir OpenAPI kaynağı gibi görünmüyor.",
+      "submitFailed": "Proje oluşturulamadı. Lütfen tekrar deneyin."
+    }
+  },
+  "projectDetail": {
+    "back": "Projelere dön",
+    "baseUrlLabel": "Temel URL",
+    "openapiSourceLabel": "OpenAPI kaynağı",
+    "noneValue": "Yok",
+    "loading": "Proje yükleniyor…",
+    "error": {
+      "title": "Bu proje yüklenemedi",
+      "retry": "Tekrar dene"
+    },
+    "notFound": "Bu proje bulunamadı.",
+    "sections": {
+      "environments": "Ortamlar",
+      "tests": "Testler",
+      "suggestions": "Öneriler"
+    },
+    "comingSoon": "Sonraki bir güncellemede geliyor."
+  },
+  "environments": {
+    "title": "Ortamlar",
+    "newEnvironment": "Yeni ortam",
+    "loading": "Ortamlar yükleniyor…",
+    "error": {
+      "title": "Ortamlar yüklenemedi",
+      "retry": "Tekrar dene"
+    },
+    "empty": {
+      "title": "Henüz ortam yok",
+      "description": "Testleri çalıştırmak için her projenin en az bir ortama ihtiyacı vardır."
+    },
+    "table": {
+      "name": "Ad",
+      "baseUrl": "Temel URL geçersiz kılma",
+      "variables": "Değişkenler",
+      "createdAt": "Oluşturulma",
+      "actions": "İşlemler"
+    },
+    "variablesCount": "{count, plural, =0 {Değişken yok} one {# değişken} other {# değişken}}",
+    "actions": {
+      "edit": "Düzenle",
+      "delete": "Sil"
+    },
+    "deleteConfirm": {
+      "title": "Bu ortam silinsin mi?",
+      "message": "Bu işlem geri alınamaz.",
+      "confirm": "Sil",
+      "cancel": "Vazgeç"
+    },
+    "errors": {
+      "lastEnvironment": "Bir projenin her zaman en az bir ortamı olmalıdır. Bunu silmeden önce başka bir ortam oluşturun.",
+      "generic": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+      "submitFailed": "Ortam kaydedilemedi. Lütfen tekrar deneyin."
+    },
+    "form": {
+      "createTitle": "Yeni ortam",
+      "editTitle": "Ortamı düzenle",
+      "name": {
+        "label": "Ad",
+        "placeholder": "örn. staging"
+      },
+      "baseUrlOverride": {
+        "label": "Temel URL geçersiz kılma (opsiyonel)",
+        "hint": "Projenin temel URL'sini kullanmak için boş bırakın.",
+        "placeholder": "https://staging.ornek.com"
+      },
+      "variablesLabel": "Değişkenler",
+      "save": "Kaydet",
+      "saving": "Kaydediliyor…",
+      "cancel": "Vazgeç",
+      "errors": {
+        "name": "Ortam adı zorunludur.",
+        "baseUrlOverride": "Geçerli bir URL girin, örn. https://ornek.com."
+      }
+    },
+    "variablesEditor": {
+      "key": "Anahtar",
+      "value": "Değer",
+      "secret": "Gizli",
+      "add": "Değişken ekle",
+      "remove": "Kaldır",
+      "none": "Tanımlı değişken yok.",
+      "keyPlaceholder": "DEGISKEN_ADI",
+      "valuePlaceholder": "değer",
+      "maskedHint": "Güvenli şekilde saklanıyor — mevcut değeri korumak için dokunmayın, değiştirmek için yeni bir değer yazın."
+    }
+  }
+}
