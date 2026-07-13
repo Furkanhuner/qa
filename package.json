@@ -1,0 +1,13 @@
+{
+  "name": "qratix-test",
+  "private": true,
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"pnpm --filter api run start:dev\" \"pnpm --filter web run dev\"",
+    "typecheck": "pnpm --filter @qratix/shared run typecheck && pnpm --filter api run typecheck && pnpm --filter web run typecheck",
+    "test": "pnpm --filter @qratix/shared run test && pnpm --filter api run test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
