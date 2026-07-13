@@ -19,4 +19,12 @@ async function bootstrap() {
   const port = process.env.PORT ?? 3001;
   await app.listen(port);
 }
-bootstrap();
+bootstrap().catch((error: unknown) => {
+  // Section 0.3 "fail fast": a bad env (e.g. missing SUPABASE_URL) throws
+  // from ConfigModule's `validate` during NestFactory.create(); surface a
+  // readable message and a non-zero exit code instead of an unhandled
+  // rejection.
+  // eslint-disable-next-line no-console
+  console.error('Failed to start API:', error instanceof Error ? error.message : error);
+  process.exit(1);
+});
