@@ -5,6 +5,8 @@ import { AppService } from './app.service';
 import { validate } from './config/env.schema';
 import { HealthModule } from './health/health.module';
 import { SupabaseModule } from './supabase/supabase.module';
+import { ProjectsModule } from './projects/projects.module';
+import { EnvironmentsModule } from './environments/environments.module';
 
 @Module({
   imports: [
@@ -14,6 +16,8 @@ import { SupabaseModule } from './supabase/supabase.module';
     }),
     SupabaseModule,
     HealthModule,
+    ProjectsModule,
+    EnvironmentsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
