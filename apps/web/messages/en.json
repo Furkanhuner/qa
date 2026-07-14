@@ -165,5 +165,234 @@
       "valuePlaceholder": "value",
       "maskedHint": "Stored securely — leave as-is to keep the current value, or type a new value to replace it."
     }
+  },
+  "tests": {
+    "title": "Tests",
+    "newTest": "New test",
+    "loading": "Loading tests…",
+    "error": {
+      "title": "Couldn't load tests",
+      "retry": "Retry"
+    },
+    "filter": {
+      "all": "All"
+    },
+    "empty": {
+      "title": "No tests yet",
+      "filteredTitle": "No tests with this tag",
+      "description": "Create your first test from a natural-language instruction."
+    },
+    "type": {
+      "ui": "UI",
+      "api": "API",
+      "manual": "Manual"
+    }
+  },
+  "tags": {
+    "title": "Tags",
+    "newTag": "New tag",
+    "loading": "Loading tags…",
+    "error": {
+      "title": "Couldn't load tags",
+      "retry": "Retry"
+    },
+    "empty": {
+      "title": "No tags yet",
+      "description": "Tags are the only way to organize tests — create one to start grouping them."
+    },
+    "deleteConfirm": {
+      "title": "Delete this tag?",
+      "message": "It will be removed from every test it's assigned to. This can't be undone."
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "submitFailed": "Couldn't save the tag. Please try again."
+    },
+    "form": {
+      "createTitle": "New tag",
+      "editTitle": "Edit tag",
+      "name": {
+        "label": "Name",
+        "placeholder": "e.g. smoke"
+      },
+      "color": {
+        "label": "Color"
+      },
+      "errors": {
+        "name": "Tag name is required.",
+        "color": "Enter a hex color, e.g. #FF00AA."
+      }
+    }
+  },
+  "testWizard": {
+    "back": "Back to project",
+    "title": "New test",
+    "stepIndicator": "Step {step} of {total}",
+    "form": {
+      "heading": "1. Instruction & details",
+      "typeLabel": "Test type",
+      "type": {
+        "ui": "UI",
+        "api": "API",
+        "manual": "Manual"
+      },
+      "phase2Hint": "Phase 2",
+      "instruction": {
+        "label": "Instruction",
+        "placeholder": "e.g. Try logging in with invalid credentials and verify that an error message appears."
+      },
+      "urlOverride": {
+        "label": "URL override (optional)",
+        "placeholder": "https://example.com/login",
+        "hint": "Leave empty to analyze the project's base URL."
+      },
+      "testTitle": {
+        "label": "Title",
+        "placeholder": "e.g. Invalid login shows an error"
+      },
+      "key": {
+        "label": "Key",
+        "placeholder": "invalid-login-shows-error",
+        "hint": "A unique, lowercase, hyphen-separated identifier for this test within the project."
+      },
+      "retries": {
+        "label": "Retries"
+      },
+      "analyzeButton": "Analyze",
+      "errors": {
+        "instruction": "An instruction is required.",
+        "title": "A title is required.",
+        "key": "The key must be lowercase letters, numbers, and hyphens only, e.g. my-test-key.",
+        "url": "Enter a valid URL, e.g. https://example.com."
+      }
+    },
+    "analyzing": {
+      "label": "Analyzing the page…",
+      "hint": "This runs a real browser and can take up to 30 seconds."
+    },
+    "inventory": {
+      "heading": "2. Page analysis",
+      "elementCount": "{count, plural, =0 {No elements found} one {# element found} other {# elements found}}",
+      "noElements": "No interactive elements were found on this page.",
+      "generateButton": "Generate plan",
+      "backButton": "Edit details"
+    },
+    "generating": {
+      "label": "Generating the test plan…"
+    },
+    "approve": {
+      "heading": "4. Review & approve the plan",
+      "regenerate": "Regenerate",
+      "hint": "Every step must use a selector from the analyzed page — edit, reorder, add, or remove steps before saving.",
+      "saveButton": "Save test"
+    },
+    "saving": {
+      "label": "Saving test…"
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "invalidPlan": "This plan has validation errors — fix the highlighted fields before saving."
+    }
+  },
+  "planEditor": {
+    "target": {
+      "label": "Target URL",
+      "placeholder": "'{{env.base_url}}'/login"
+    },
+    "addStep": {
+      "actionLabel": "Action",
+      "add": "Add step",
+      "noElements": "No inventory elements available — analyze a page before adding selector-based steps."
+    },
+    "actions": {
+      "navigate": "Navigate",
+      "fill": "Fill",
+      "click": "Click",
+      "select": "Select",
+      "hover": "Hover",
+      "waitFor": "Wait for",
+      "assertVisible": "Assert visible",
+      "assertText": "Assert text",
+      "assertUrl": "Assert URL"
+    },
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "removeStep": "Remove",
+    "fields": {
+      "selector": "Selector",
+      "url": "URL",
+      "value": "Value",
+      "text": "Text",
+      "timeoutMs": "Timeout (ms)",
+      "description": "Description",
+      "descriptionPlaceholder": "Optional note about this step"
+    },
+    "selectorPicker": {
+      "placeholder": "Choose a selector…",
+      "notInInventory": "{selector} (not in current inventory)"
+    },
+    "save": "Save plan",
+    "saving": "Saving…",
+    "errors": {
+      "invalidPlan": "This plan has validation errors — fix the highlighted fields before saving.",
+      "generic": "Something went wrong. Please try again."
+    },
+    "inventoryPicker": {
+      "heading": "Inventory",
+      "hint": "Selectors can only be chosen from a captured page inventory — pick a previous snapshot or analyze a fresh one.",
+      "loading": "Loading inventories…",
+      "loadingOne": "Loading inventory…",
+      "errors": {
+        "list": "Couldn't load inventories",
+        "generic": "Something went wrong. Please try again."
+      },
+      "empty": "No inventories captured yet for this project.",
+      "elementCount": "{count, plural, =0 {no elements} one {# element} other {# elements}}",
+      "urlPlaceholder": "https://example.com/page (optional)",
+      "analyzeNew": "Analyze new snapshot",
+      "analyzing": "Analyzing…",
+      "selected": "{count, plural, =0 {Snapshot loaded — no elements found} one {Snapshot loaded — # element available} other {Snapshot loaded — # elements available}}"
+    }
+  },
+  "testDetail": {
+    "back": "Back to project",
+    "loading": "Loading test…",
+    "notFound": "This test could not be found.",
+    "error": {
+      "title": "Couldn't load this test",
+      "retry": "Retry"
+    },
+    "deleteButton": "Delete test",
+    "deleteConfirm": {
+      "title": "Delete this test?",
+      "message": "This can't be undone.",
+      "confirm": "Delete",
+      "cancel": "Cancel"
+    },
+    "instructionLabel": "Instruction",
+    "type": {
+      "ui": "UI",
+      "api": "API",
+      "manual": "Manual"
+    },
+    "planSection": {
+      "title": "Plan",
+      "showJson": "Show JSON",
+      "hideJson": "Hide JSON",
+      "editButton": "Edit plan",
+      "none": "This test has no plan.",
+      "target": "Target"
+    },
+    "tagsSection": {
+      "title": "Tags",
+      "loading": "Loading tags…",
+      "error": "Couldn't load tags",
+      "empty": "This project has no tags yet.",
+      "save": "Save tags",
+      "saving": "Saving…"
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again."
+    }
   }
 }

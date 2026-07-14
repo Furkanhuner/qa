@@ -165,5 +165,234 @@
       "valuePlaceholder": "değer",
       "maskedHint": "Güvenli şekilde saklanıyor — mevcut değeri korumak için dokunmayın, değiştirmek için yeni bir değer yazın."
     }
+  },
+  "tests": {
+    "title": "Testler",
+    "newTest": "Yeni test",
+    "loading": "Testler yükleniyor…",
+    "error": {
+      "title": "Testler yüklenemedi",
+      "retry": "Tekrar dene"
+    },
+    "filter": {
+      "all": "Tümü"
+    },
+    "empty": {
+      "title": "Henüz test yok",
+      "filteredTitle": "Bu etikete sahip test yok",
+      "description": "Doğal dilde bir talimattan ilk testinizi oluşturun."
+    },
+    "type": {
+      "ui": "UI",
+      "api": "API",
+      "manual": "Manuel"
+    }
+  },
+  "tags": {
+    "title": "Etiketler",
+    "newTag": "Yeni etiket",
+    "loading": "Etiketler yükleniyor…",
+    "error": {
+      "title": "Etiketler yüklenemedi",
+      "retry": "Tekrar dene"
+    },
+    "empty": {
+      "title": "Henüz etiket yok",
+      "description": "Etiketler testleri düzenlemenin tek yoludur — gruplamaya başlamak için bir tane oluşturun."
+    },
+    "deleteConfirm": {
+      "title": "Bu etiket silinsin mi?",
+      "message": "Atandığı tüm testlerden kaldırılacaktır. Bu işlem geri alınamaz."
+    },
+    "errors": {
+      "generic": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+      "submitFailed": "Etiket kaydedilemedi. Lütfen tekrar deneyin."
+    },
+    "form": {
+      "createTitle": "Yeni etiket",
+      "editTitle": "Etiketi düzenle",
+      "name": {
+        "label": "Ad",
+        "placeholder": "örn. smoke"
+      },
+      "color": {
+        "label": "Renk"
+      },
+      "errors": {
+        "name": "Etiket adı zorunludur.",
+        "color": "Bir hex renk kodu girin, örn. #FF00AA."
+      }
+    }
+  },
+  "testWizard": {
+    "back": "Projeye dön",
+    "title": "Yeni test",
+    "stepIndicator": "Adım {step} / {total}",
+    "form": {
+      "heading": "1. Talimat ve detaylar",
+      "typeLabel": "Test türü",
+      "type": {
+        "ui": "UI",
+        "api": "API",
+        "manual": "Manuel"
+      },
+      "phase2Hint": "Faz 2",
+      "instruction": {
+        "label": "Talimat",
+        "placeholder": "örn. Geçersiz kimlik bilgileriyle giriş yapmayı deneyin ve bir hata mesajı göründüğünü doğrulayın."
+      },
+      "urlOverride": {
+        "label": "URL geçersiz kılma (opsiyonel)",
+        "placeholder": "https://ornek.com/login",
+        "hint": "Projenin temel URL'sini analiz etmek için boş bırakın."
+      },
+      "testTitle": {
+        "label": "Başlık",
+        "placeholder": "örn. Geçersiz giriş hata gösteriyor"
+      },
+      "key": {
+        "label": "Anahtar",
+        "placeholder": "gecersiz-giris-hata-gosteriyor",
+        "hint": "Bu test için proje içinde benzersiz, küçük harfli, tire ile ayrılmış bir tanımlayıcı."
+      },
+      "retries": {
+        "label": "Tekrar deneme sayısı"
+      },
+      "analyzeButton": "Analiz et",
+      "errors": {
+        "instruction": "Bir talimat girilmesi zorunludur.",
+        "title": "Bir başlık girilmesi zorunludur.",
+        "key": "Anahtar yalnızca küçük harf, rakam ve tire içerebilir, örn. benim-test-anahtarim.",
+        "url": "Geçerli bir URL girin, örn. https://ornek.com."
+      }
+    },
+    "analyzing": {
+      "label": "Sayfa analiz ediliyor…",
+      "hint": "Bu gerçek bir tarayıcı çalıştırır ve 30 saniyeye kadar sürebilir."
+    },
+    "inventory": {
+      "heading": "2. Sayfa analizi",
+      "elementCount": "{count, plural, =0 {Öğe bulunamadı} one {# öğe bulundu} other {# öğe bulundu}}",
+      "noElements": "Bu sayfada etkileşimli öğe bulunamadı.",
+      "generateButton": "Plan oluştur",
+      "backButton": "Detayları düzenle"
+    },
+    "generating": {
+      "label": "Test planı oluşturuluyor…"
+    },
+    "approve": {
+      "heading": "4. Planı incele ve onayla",
+      "regenerate": "Yeniden oluştur",
+      "hint": "Her adım, analiz edilen sayfadan bir seçici kullanmalıdır — kaydetmeden önce adımları düzenleyin, sıralayın, ekleyin veya kaldırın.",
+      "saveButton": "Testi kaydet"
+    },
+    "saving": {
+      "label": "Test kaydediliyor…"
+    },
+    "errors": {
+      "generic": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+      "invalidPlan": "Bu planda doğrulama hataları var — kaydetmeden önce işaretlenen alanları düzeltin."
+    }
+  },
+  "planEditor": {
+    "target": {
+      "label": "Hedef URL",
+      "placeholder": "'{{env.base_url}}'/login"
+    },
+    "addStep": {
+      "actionLabel": "Eylem",
+      "add": "Adım ekle",
+      "noElements": "Kullanılabilir envanter öğesi yok — seçici tabanlı adım eklemeden önce bir sayfayı analiz edin."
+    },
+    "actions": {
+      "navigate": "Sayfaya git",
+      "fill": "Doldur",
+      "click": "Tıkla",
+      "select": "Seç",
+      "hover": "Üzerine gel",
+      "waitFor": "Bekle",
+      "assertVisible": "Görünür olduğunu doğrula",
+      "assertText": "Metni doğrula",
+      "assertUrl": "URL'yi doğrula"
+    },
+    "moveUp": "Yukarı taşı",
+    "moveDown": "Aşağı taşı",
+    "removeStep": "Kaldır",
+    "fields": {
+      "selector": "Seçici",
+      "url": "URL",
+      "value": "Değer",
+      "text": "Metin",
+      "timeoutMs": "Zaman aşımı (ms)",
+      "description": "Açıklama",
+      "descriptionPlaceholder": "Bu adım hakkında opsiyonel not"
+    },
+    "selectorPicker": {
+      "placeholder": "Bir seçici seçin…",
+      "notInInventory": "{selector} (mevcut envanterde yok)"
+    },
+    "save": "Planı kaydet",
+    "saving": "Kaydediliyor…",
+    "errors": {
+      "invalidPlan": "Bu planda doğrulama hataları var — kaydetmeden önce işaretlenen alanları düzeltin.",
+      "generic": "Bir şeyler ters gitti. Lütfen tekrar deneyin."
+    },
+    "inventoryPicker": {
+      "heading": "Envanter",
+      "hint": "Seçiciler yalnızca kaydedilmiş bir sayfa envanterinden seçilebilir — önceki bir anlık görüntüyü seçin veya yenisini analiz edin.",
+      "loading": "Envanterler yükleniyor…",
+      "loadingOne": "Envanter yükleniyor…",
+      "errors": {
+        "list": "Envanterler yüklenemedi",
+        "generic": "Bir şeyler ters gitti. Lütfen tekrar deneyin."
+      },
+      "empty": "Bu proje için henüz envanter kaydedilmedi.",
+      "elementCount": "{count, plural, =0 {öğe yok} one {# öğe} other {# öğe}}",
+      "urlPlaceholder": "https://ornek.com/sayfa (opsiyonel)",
+      "analyzeNew": "Yeni anlık görüntü analiz et",
+      "analyzing": "Analiz ediliyor…",
+      "selected": "{count, plural, =0 {Anlık görüntü yüklendi — öğe bulunamadı} one {Anlık görüntü yüklendi — # öğe mevcut} other {Anlık görüntü yüklendi — # öğe mevcut}}"
+    }
+  },
+  "testDetail": {
+    "back": "Projeye dön",
+    "loading": "Test yükleniyor…",
+    "notFound": "Bu test bulunamadı.",
+    "error": {
+      "title": "Bu test yüklenemedi",
+      "retry": "Tekrar dene"
+    },
+    "deleteButton": "Testi sil",
+    "deleteConfirm": {
+      "title": "Bu test silinsin mi?",
+      "message": "Bu işlem geri alınamaz.",
+      "confirm": "Sil",
+      "cancel": "Vazgeç"
+    },
+    "instructionLabel": "Talimat",
+    "type": {
+      "ui": "UI",
+      "api": "API",
+      "manual": "Manuel"
+    },
+    "planSection": {
+      "title": "Plan",
+      "showJson": "JSON'ı göster",
+      "hideJson": "JSON'ı gizle",
+      "editButton": "Planı düzenle",
+      "none": "Bu testin planı yok.",
+      "target": "Hedef"
+    },
+    "tagsSection": {
+      "title": "Etiketler",
+      "loading": "Etiketler yükleniyor…",
+      "error": "Etiketler yüklenemedi",
+      "empty": "Bu projede henüz etiket yok.",
+      "save": "Etiketleri kaydet",
+      "saving": "Kaydediliyor…"
+    },
+    "errors": {
+      "generic": "Bir şeyler ters gitti. Lütfen tekrar deneyin."
+    }
   }
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -8,6 +9,8 @@ import { api } from "@/lib/api";
 import { useApiResource } from "@/lib/useApiResource";
 import { ErrorState, LoadingState } from "@/components/StateViews";
 import { EnvironmentsSection } from "@/components/EnvironmentsSection";
+import { TestsSection } from "@/components/TestsSection";
+import { TagsSection } from "@/components/TagsSection";
 
 export default function ProjectDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -67,10 +70,13 @@ export default function ProjectDetailPage() {
 
           <EnvironmentsSection projectId={project.id} />
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <ComingSoonCard title={t("sections.tests")} note={t("comingSoon")} />
-            <ComingSoonCard title={t("sections.suggestions")} note={t("comingSoon")} />
-          </div>
+          <Suspense fallback={<LoadingState label={t("loading")} />}>
+            <TestsSection projectId={project.id} />
+          </Suspense>
+
+          <TagsSection projectId={project.id} />
+
+          <ComingSoonCard title={t("sections.suggestions")} note={t("comingSoon")} />
         </>
       )}
     </div>
