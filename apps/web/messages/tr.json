@@ -394,5 +394,69 @@
     "errors": {
       "generic": "Bir şeyler ters gitti. Lütfen tekrar deneyin."
     }
+  },
+  "runs": {
+    "status": {
+      "queued": "Kuyrukta",
+      "running": "Çalışıyor",
+      "passed": "Geçti",
+      "passed_retried": "Geçti (tekrar ile)",
+      "failed": "Başarısız",
+      "skipped_dependency": "Atlandı (bağımlılık)",
+      "skipped_manual": "Atlandı (manuel)"
+    },
+    "section": {
+      "title": "Koşumlar",
+      "environment": "Ortam",
+      "loadingEnvironments": "Ortamlar yükleniyor…",
+      "runButton": "Testi çalıştır",
+      "starting": "Başlatılıyor…",
+      "environmentsError": "Ortamlar yüklenemedi"
+    },
+    "history": {
+      "title": "Geçmiş",
+      "loading": "Koşumlar yükleniyor…",
+      "error": "Koşumlar yüklenemedi",
+      "empty": "Henüz koşum yok",
+      "notStarted": "Başlamadı"
+    },
+    "detail": {
+      "loading": "Koşum yükleniyor…",
+      "error": "Koşum yüklenemedi",
+      "back": "Teste dön",
+      "reRun": "Tekrar çalıştır",
+      "reRunning": "Başlatılıyor…",
+      "reRunHint": "Test tanımının güncel planını çalıştırır"
+    },
+    "live": {
+      "title": "Canlı çalışıyor",
+      "waiting": "İlk adım bekleniyor…"
+    },
+    "steps": {
+      "title": "Adımlar",
+      "empty": "Hiç adım kaydedilmedi"
+    },
+    "summary": {
+      "title": "AI yorumu",
+      "waiting": "Yorum oluşturuluyor…",
+      "none": "Yorum yok"
+    },
+    "snapshot": {
+      "title": "Plan anlık görüntüsü",
+      "templateNote": "Bu, saklanan şablondur — '{{env.base_url}}' gibi değişkenler tasarım gereği çözülmeden kalır.",
+      "showJson": "JSON göster",
+      "hideJson": "JSON gizle"
+    },
+    "screenshot": {
+      "show": "Ekran görüntüsü",
+      "loading": "Yükleniyor…",
+      "error": "başarısız",
+      "close": "Kapat",
+      "alt": "Adım {index} ekran görüntüsü"
+    },
+    "errors": {
+      "generic": "Bir şeyler ters gitti",
+      "retry": "Tekrar dene"
+    }
   }
 }

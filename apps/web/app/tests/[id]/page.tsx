@@ -9,6 +9,7 @@ import { api, ApiError } from "@/lib/api";
 import { useApiResource } from "@/lib/useApiResource";
 import { ErrorState, LoadingState } from "@/components/StateViews";
 import { TestPlanEditor } from "@/components/TestPlanEditor";
+import { RunsSection } from "@/components/RunsSection";
 import { TYPE_BADGE_CLASSES, type TestWithTags } from "@/components/TestsSection";
 
 export default function TestDetailPage() {
@@ -202,6 +203,8 @@ function TestDetailBody({ test, onReload }: { test: TestWithTags; onReload: () =
           </>
         )}
       </section>
+
+      {test.type === "ui" && test.plan && <RunsSection testId={test.id} projectId={test.project_id} />}
 
       <TagAssignmentSection test={test} onSaved={onReload} />
     </div>

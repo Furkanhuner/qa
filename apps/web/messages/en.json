@@ -394,5 +394,69 @@
     "errors": {
       "generic": "Something went wrong. Please try again."
     }
+  },
+  "runs": {
+    "status": {
+      "queued": "Queued",
+      "running": "Running",
+      "passed": "Passed",
+      "passed_retried": "Passed (retried)",
+      "failed": "Failed",
+      "skipped_dependency": "Skipped (dependency)",
+      "skipped_manual": "Skipped (manual)"
+    },
+    "section": {
+      "title": "Runs",
+      "environment": "Environment",
+      "loadingEnvironments": "Loading environments…",
+      "runButton": "Run test",
+      "starting": "Starting…",
+      "environmentsError": "Environments could not be loaded"
+    },
+    "history": {
+      "title": "History",
+      "loading": "Loading runs…",
+      "error": "Runs could not be loaded",
+      "empty": "No runs yet",
+      "notStarted": "Not started"
+    },
+    "detail": {
+      "loading": "Loading run…",
+      "error": "Run could not be loaded",
+      "back": "Back to test",
+      "reRun": "Re-run",
+      "reRunning": "Starting…",
+      "reRunHint": "Runs the test definition's current plan"
+    },
+    "live": {
+      "title": "Running live",
+      "waiting": "Waiting for the first step…"
+    },
+    "steps": {
+      "title": "Steps",
+      "empty": "No steps were recorded"
+    },
+    "summary": {
+      "title": "AI interpretation",
+      "waiting": "Generating interpretation…",
+      "none": "No interpretation available"
+    },
+    "snapshot": {
+      "title": "Plan snapshot",
+      "templateNote": "This is the stored template — variables like '{{env.base_url}}' stay unresolved by design.",
+      "showJson": "Show JSON",
+      "hideJson": "Hide JSON"
+    },
+    "screenshot": {
+      "show": "Screenshot",
+      "loading": "Loading…",
+      "error": "failed",
+      "close": "Close",
+      "alt": "Step {index} screenshot"
+    },
+    "errors": {
+      "generic": "Something went wrong",
+      "retry": "Retry"
+    }
   }
 }
