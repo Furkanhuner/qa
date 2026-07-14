@@ -27,13 +27,24 @@
     "welcomeTitle": "QratixTest'e hoş geldiniz",
     "welcomeBody": "Bir proje oluşturun, bir ortam bağlayın ve düz metin talimatları otomatik testlere dönüştürmeye başlayın.",
     "stats": {
-      "projects": "Proje sayısı",
+      "projects": "Projeler",
       "environments": "Ortam sayısı",
       "testRuns": "Test koşumu",
-      "comingSoon": "Yakında"
+      "comingSoon": "Yakında",
+      "recentPassed": "Son geçenler",
+      "recentFailed": "Son başarısızlar"
     },
     "cta": {
       "viewProjects": "Projeleri görüntüle"
+    },
+    "recentRuns": {
+      "title": "Son koşumlar",
+      "loading": "Koşumlar yükleniyor…",
+      "error": "Koşumlar yüklenemedi",
+      "retry": "Tekrar dene",
+      "empty": "Henüz koşum yok",
+      "emptyHint": "Burada görmek için bir test çalıştırın.",
+      "unknownTest": "Silinmiş test"
     }
   },
   "projects": {
@@ -453,6 +464,28 @@
       "error": "başarısız",
       "close": "Kapat",
       "alt": "Adım {index} ekran görüntüsü"
+    },
+    "errors": {
+      "generic": "Bir şeyler ters gitti",
+      "retry": "Tekrar dene"
+    }
+  },
+  "suggestions": {
+    "title": "Öneriler",
+    "generateButton": "Öneri üret",
+    "generating": "Üretiliyor…",
+    "generatingHint": "Gerekirse önce sayfa analiz edilir — bu bir dakikaya kadar sürebilir.",
+    "loading": "Öneriler yükleniyor…",
+    "loadError": "Öneriler yüklenemedi",
+    "empty": "Henüz öneri yok",
+    "emptyHint": "Sayfa envanterinden AI test önerileri üretin.",
+    "convertHint": "Yeni test talimatı olarak kullan",
+    "dismiss": "Yoksay",
+    "categories": {
+      "positive": "pozitif",
+      "negative": "negatif",
+      "boundary": "sınır",
+      "validation": "doğrulama"
     },
     "errors": {
       "generic": "Bir şeyler ters gitti",

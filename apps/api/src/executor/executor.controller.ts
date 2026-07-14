@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, ParseIntPipe, ParseUUIDPipe, Post, Sse } from '@nestjs/common';
+import { Body, Controller, DefaultValuePipe, Get, Param, ParseIntPipe, ParseUUIDPipe, Post, Query, Sse } from '@nestjs/common';
 import type { MessageEvent } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { fromEvent, map, takeWhile, type Observable } from 'rxjs';
@@ -24,6 +24,12 @@ export class ExecutorController {
   @Get('tests/:id/runs')
   listRuns(@Param('id', ParseUUIDPipe) id: string) {
     return this.executor.listRuns(id);
+  }
+
+  /** Must be declared before runs/:id so 'recent' isn't parsed as a UUID. */
+  @Get('runs/recent')
+  listRecent(@Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number) {
+    return this.executor.listRecentRuns(Math.min(Math.max(limit, 1), 50));
   }
 
   @Get('runs/:id')

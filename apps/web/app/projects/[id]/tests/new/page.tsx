@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Suspense, useMemo, useState } from "react";
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import type { z } from "zod";
 import {
@@ -23,16 +23,27 @@ type Phase = "form" | "analyzing" | "inventory" | "generating" | "approve" | "sa
 const RETRY_OPTIONS = [0, 1, 2] as const;
 
 export default function NewTestPage() {
+  // useSearchParams (suggestion prefill) requires a Suspense boundary at build time.
+  return (
+    <Suspense>
+      <NewTestWizard />
+    </Suspense>
+  );
+}
+
+function NewTestWizard() {
   const { id: projectId } = useParams<{ id: string }>();
   const router = useRouter();
   const locale = useLocale();
+  const searchParams = useSearchParams();
   const t = useTranslations("testWizard");
   const tCommon = useTranslations("common");
 
   const [phase, setPhase] = useState<Phase>("form");
 
-  // Step 1 — instruction + test metadata
-  const [instruction, setInstruction] = useState("");
+  // Step 1 — instruction + test metadata ("instruction" query param arrives
+  // from a clicked suggestion — spec Section 3, module 3)
+  const [instruction, setInstruction] = useState(() => searchParams.get("instruction") ?? "");
   const [urlOverride, setUrlOverride] = useState("");
   const [title, setTitle] = useState("");
   const [key, setKey] = useState("");

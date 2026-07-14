@@ -134,6 +134,19 @@ export class RunsService {
     return data as TestRun[];
   }
 
+  /** Cross-project recent runs for the dashboard, with the test title joined in. */
+  async listRecent(limit: number): Promise<(TestRun & { test_definitions: { title: string; project_id: string } | null })[]> {
+    const { data, error } = await this.supabase
+      .from('test_runs')
+      .select('*, test_definitions(title, project_id)')
+      .order('created_at', { ascending: false })
+      .limit(limit);
+    if (error) {
+      mapSupabaseError(error, undefined);
+    }
+    return data as (TestRun & { test_definitions: { title: string; project_id: string } | null })[];
+  }
+
   async getWithSteps(runId: string): Promise<RunWithSteps> {
     const { data, error } = await this.supabase.from('test_runs').select('*').eq('id', runId).single();
     if (error) {

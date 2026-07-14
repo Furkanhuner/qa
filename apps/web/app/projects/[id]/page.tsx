@@ -11,6 +11,7 @@ import { ErrorState, LoadingState } from "@/components/StateViews";
 import { EnvironmentsSection } from "@/components/EnvironmentsSection";
 import { TestsSection } from "@/components/TestsSection";
 import { TagsSection } from "@/components/TagsSection";
+import { SuggestionsSection } from "@/components/SuggestionsSection";
 
 export default function ProjectDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -74,20 +75,11 @@ export default function ProjectDetailPage() {
             <TestsSection projectId={project.id} />
           </Suspense>
 
-          <TagsSection projectId={project.id} />
+          <SuggestionsSection projectId={project.id} />
 
-          <ComingSoonCard title={t("sections.suggestions")} note={t("comingSoon")} />
+          <TagsSection projectId={project.id} />
         </>
       )}
-    </div>
-  );
-}
-
-function ComingSoonCard({ title, note }: { title: string; note: string }) {
-  return (
-    <div className="rounded-lg border border-dashed border-zinc-300 p-5 dark:border-zinc-700">
-      <h3 className="text-sm font-medium text-zinc-700 dark:text-zinc-300">{title}</h3>
-      <p className="mt-1 text-xs text-zinc-400 dark:text-zinc-500">{note}</p>
     </div>
   );
 }

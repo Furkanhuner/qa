@@ -93,6 +93,10 @@ export class ExecutorService implements OnApplicationBootstrap {
     return this.runs.getWithSteps(runId);
   }
 
+  listRecentRuns(limit: number) {
+    return this.runs.listRecent(limit);
+  }
+
   async getScreenshotUrl(runId: string, index: number): Promise<{ url: string }> {
     const step = await this.runs.findRunStep(runId, index);
     if (!step.screenshot_path) {

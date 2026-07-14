@@ -30,10 +30,21 @@
       "projects": "Projects",
       "environments": "Environments",
       "testRuns": "Test runs",
-      "comingSoon": "Coming soon"
+      "comingSoon": "Coming soon",
+      "recentPassed": "Recent passed",
+      "recentFailed": "Recent failed"
     },
     "cta": {
       "viewProjects": "View projects"
+    },
+    "recentRuns": {
+      "title": "Recent runs",
+      "loading": "Loading runs…",
+      "error": "Runs could not be loaded",
+      "retry": "Retry",
+      "empty": "No runs yet",
+      "emptyHint": "Run a test to see it here.",
+      "unknownTest": "Deleted test"
     }
   },
   "projects": {
@@ -453,6 +464,28 @@
       "error": "failed",
       "close": "Close",
       "alt": "Step {index} screenshot"
+    },
+    "errors": {
+      "generic": "Something went wrong",
+      "retry": "Retry"
+    }
+  },
+  "suggestions": {
+    "title": "Suggestions",
+    "generateButton": "Generate suggestions",
+    "generating": "Generating…",
+    "generatingHint": "The page is analyzed first when needed — this can take up to a minute.",
+    "loading": "Loading suggestions…",
+    "loadError": "Suggestions could not be loaded",
+    "empty": "No suggestions yet",
+    "emptyHint": "Generate AI test suggestions from the page inventory.",
+    "convertHint": "Use as a new test instruction",
+    "dismiss": "Dismiss",
+    "categories": {
+      "positive": "positive",
+      "negative": "negative",
+      "boundary": "boundary",
+      "validation": "validation"
     },
     "errors": {
       "generic": "Something went wrong",
