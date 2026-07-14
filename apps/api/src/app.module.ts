@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { EventEmitterModule } from '@nestjs/event-emitter';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { validate } from './config/env.schema';
@@ -12,6 +13,7 @@ import { LlmModule } from './llm/llm.module';
 import { PlannerModule } from './planner/planner.module';
 import { TagsModule } from './tags/tags.module';
 import { TestDefinitionsModule } from './tests/test-definitions.module';
+import { ExecutorModule } from './executor/executor.module';
 
 @Module({
   imports: [
@@ -19,6 +21,7 @@ import { TestDefinitionsModule } from './tests/test-definitions.module';
       isGlobal: true,
       validate,
     }),
+    EventEmitterModule.forRoot(),
     SupabaseModule,
     HealthModule,
     ProjectsModule,
@@ -28,6 +31,7 @@ import { TestDefinitionsModule } from './tests/test-definitions.module';
     PlannerModule,
     TagsModule,
     TestDefinitionsModule,
+    ExecutorModule,
   ],
   controllers: [AppController],
   providers: [AppService],
