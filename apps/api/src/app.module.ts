@@ -14,6 +14,7 @@ import { PlannerModule } from './planner/planner.module';
 import { TagsModule } from './tags/tags.module';
 import { TestDefinitionsModule } from './tests/test-definitions.module';
 import { ExecutorModule } from './executor/executor.module';
+import { SuggestionsModule } from './suggestions/suggestions.module';
 
 @Module({
   imports: [
@@ -32,6 +33,7 @@ import { ExecutorModule } from './executor/executor.module';
     TagsModule,
     TestDefinitionsModule,
     ExecutorModule,
+    SuggestionsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

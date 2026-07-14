@@ -57,6 +57,31 @@ export const GeneratePlanRequestSchema = z.object({
 export type GeneratePlanRequestDto = z.infer<typeof GeneratePlanRequestSchema>;
 
 // ---------------------------------------------------------------------------
+// Suggestions
+// ---------------------------------------------------------------------------
+
+export const GenerateSuggestionsRequestSchema = z.object({
+  inventory_id: z.string().uuid(),
+  locale: LocaleSchema,
+});
+export type GenerateSuggestionsRequestDto = z.infer<typeof GenerateSuggestionsRequestSchema>;
+
+export const UpdateSuggestionStatusSchema = z.object({
+  status: z.enum(["converted", "dismissed"]),
+});
+export type UpdateSuggestionStatusDto = z.infer<typeof UpdateSuggestionStatusSchema>;
+
+// ---------------------------------------------------------------------------
+// Instruction improver
+// ---------------------------------------------------------------------------
+
+export const ImproveInstructionRequestSchema = z.object({
+  instruction: z.string().min(1),
+  locale: LocaleSchema,
+});
+export type ImproveInstructionRequestDto = z.infer<typeof ImproveInstructionRequestSchema>;
+
+// ---------------------------------------------------------------------------
 // Test definitions
 //
 // project_id is supplied by the route (e.g. POST /projects/:id/tests), not
