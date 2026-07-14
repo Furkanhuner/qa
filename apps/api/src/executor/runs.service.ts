@@ -82,6 +82,14 @@ export class RunsService {
     }
   }
 
+  /** Reporter (Section 3, module 7): writes the AI-generated run interpretation. Never called with a null summary — the reporter simply skips the write on failure. */
+  async updateAiSummary(runId: string, summary: string): Promise<void> {
+    const { error } = await this.supabase.from('test_runs').update({ ai_summary: summary }).eq('id', runId);
+    if (error) {
+      mapSupabaseError(error, undefined);
+    }
+  }
+
   /** Section 10: runs stuck in queued/running from a previous process are not resumable. */
   async markInterruptedAsFailed(): Promise<void> {
     const { error } = await this.supabase

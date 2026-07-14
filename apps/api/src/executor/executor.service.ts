@@ -1,9 +1,11 @@
 import { Injectable, Logger, NotFoundException, OnApplicationBootstrap, UnprocessableEntityException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import type { RunEvent, StartRunRequestDto, TestRun, UiPlan } from '@qratix/shared';
+import type { Locale, RunEvent, StartRunRequestDto, TestRun, UiPlan } from '@qratix/shared';
 import type { Env } from '../config/env.schema';
 import { ProjectsService } from '../projects/projects.service';
+import type { ReporterStep } from '../reporter/prompt';
+import { ReporterService } from '../reporter/reporter.service';
 import { TestDefinitionsService } from '../tests/test-definitions.service';
 import { ArtifactsService } from './artifacts.service';
 import { PlaywrightRunSessionFactory } from './playwright-step-runner';
@@ -24,6 +26,7 @@ export class ExecutorService implements OnApplicationBootstrap {
     private readonly queue: RunQueueService,
     private readonly eventEmitter: EventEmitter2,
     private readonly config: ConfigService<Env, true>,
+    private readonly reporter: ReporterService,
   ) {}
 
   /** Section 10: runs stuck mid-flight from a previous process are not resumable — mark them failed at boot. */
@@ -64,7 +67,18 @@ export class ExecutorService implements OnApplicationBootstrap {
     const run = await this.runs.createRun(test.id, environment.id, plan);
 
     void this.queue
-      .enqueue(() => this.executeJob(run.id, test.id, plan, dto.environment_id, test.retries))
+      .enqueue(() =>
+        this.executeJob(
+          run.id,
+          test.id,
+          plan,
+          dto.environment_id,
+          test.retries,
+          test.title,
+          test.instruction,
+          dto.locale,
+        ),
+      )
       .catch((err) => this.logger.error(`run ${run.id} job rejected: ${(err as Error).message}`));
 
     return run;
@@ -94,6 +108,9 @@ export class ExecutorService implements OnApplicationBootstrap {
     plan: UiPlan,
     environmentId: string,
     retries: number,
+    title: string,
+    instruction: string,
+    locale: Locale,
   ): Promise<void> {
     const emit = (event: RunEvent) => this.eventEmitter.emit(`run.${runId}`, event);
 
@@ -121,6 +138,20 @@ export class ExecutorService implements OnApplicationBootstrap {
       await this.persistSteps(runId, result.steps);
       await this.runs.finishRun(runId, result.status, result.durationMs);
       await this.artifacts.enforceRetention(definitionId);
+
+      // Reporter (Section 3, module 7) runs strictly after the run's final
+      // status/steps are persisted, so the SSE run_finished event (already
+      // emitted inside runEngine, above) is never delayed by an AI call.
+      // ReporterService.reportRun() never throws — see its docstring — so
+      // no try/catch is needed here.
+      await this.reporter.reportRun(runId, {
+        title,
+        instruction,
+        status: result.status,
+        attempts: result.attempts,
+        steps: toReporterSteps(result.steps),
+        locale,
+      });
     } catch (err) {
       this.logger.error(`run ${runId} failed unexpectedly: ${(err as Error).message}`);
       try {
@@ -129,6 +160,9 @@ export class ExecutorService implements OnApplicationBootstrap {
         this.logger.error(`could not persist failure for run ${runId}: ${(persistErr as Error).message}`);
       }
       emit({ type: 'run_finished', status: 'failed', duration_ms: 0 });
+      // No reporter call here: this catch is for infra-level failures before
+      // a real run result exists (e.g. environment lookup blew up), so there
+      // is no meaningful step data to summarize.
     }
   }
 
@@ -150,4 +184,16 @@ export class ExecutorService implements OnApplicationBootstrap {
 
     await this.runs.persistSteps(runId, withScreenshots);
   }
+}
+
+/** Drops the in-memory screenshot buffer — the reporter prompt never needs it. */
+function toReporterSteps(steps: RunStepResult[]): ReporterStep[] {
+  return steps.map((step) => ({
+    index: step.index,
+    action: step.action,
+    selectorOrUrl: step.selectorOrUrl,
+    status: step.status,
+    durationMs: step.durationMs,
+    error: step.error,
+  }));
 }
