@@ -90,6 +90,15 @@ export const CreateTagSchema = z.object({
 });
 export type CreateTagDto = z.infer<typeof CreateTagSchema>;
 
+export const UpdateTagSchema = CreateTagSchema.partial();
+export type UpdateTagDto = z.infer<typeof UpdateTagSchema>;
+
+/** Replaces a test's tag assignments wholesale (PUT /tests/:id/tags). */
+export const SetTestTagsSchema = z.object({
+  tag_ids: z.array(z.string().uuid()),
+});
+export type SetTestTagsDto = z.infer<typeof SetTestTagsSchema>;
+
 // ---------------------------------------------------------------------------
 // Runs
 // ---------------------------------------------------------------------------

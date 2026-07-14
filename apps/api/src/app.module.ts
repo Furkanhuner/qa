@@ -10,6 +10,8 @@ import { EnvironmentsModule } from './environments/environments.module';
 import { AnalyzerModule } from './analyzer/analyzer.module';
 import { LlmModule } from './llm/llm.module';
 import { PlannerModule } from './planner/planner.module';
+import { TagsModule } from './tags/tags.module';
+import { TestDefinitionsModule } from './tests/test-definitions.module';
 
 @Module({
   imports: [
@@ -24,6 +26,8 @@ import { PlannerModule } from './planner/planner.module';
     AnalyzerModule,
     LlmModule,
     PlannerModule,
+    TagsModule,
+    TestDefinitionsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
