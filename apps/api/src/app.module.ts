@@ -7,6 +7,7 @@ import { HealthModule } from './health/health.module';
 import { SupabaseModule } from './supabase/supabase.module';
 import { ProjectsModule } from './projects/projects.module';
 import { EnvironmentsModule } from './environments/environments.module';
+import { AnalyzerModule } from './analyzer/analyzer.module';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { EnvironmentsModule } from './environments/environments.module';
     HealthModule,
     ProjectsModule,
     EnvironmentsModule,
+    AnalyzerModule,
   ],
   controllers: [AppController],
   providers: [AppService],
